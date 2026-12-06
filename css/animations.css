@@ -59,17 +59,17 @@
    -------------------------------------------------------------------------- */
 #seal-button,
 .seal-button {
-  position: absolute;
+  position: relative;
   animation: sealBreathing 3.4s ease-in-out infinite;
 }
 
 @keyframes sealBreathing {
   0%, 100% {
-    transform: translateX(-50%) scale(1);
+    transform: scale(1);
     filter: drop-shadow(0 6px 16px rgba(83, 29, 40, 0.4));
   }
   50% {
-    transform: translateX(-50%) scale(1.05);
+    transform: scale(1.05);
     filter: drop-shadow(0 10px 24px rgba(212, 175, 55, 0.6));
   }
 }

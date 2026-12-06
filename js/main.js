@@ -18,8 +18,6 @@ document.addEventListener('DOMContentLoaded', () => {
      1. Element Selectors
      ========================================================================== */
   const envelopeOverlay = document.getElementById('envelope-overlay');
-  const envelopeCardBase = document.getElementById('envelope-card-base');
-  const envelopeCardInsert = document.getElementById('envelope-card-insert');
   const envelopeFlap = document.getElementById('envelope-flap');
   const sealButton = document.getElementById('seal-button');
   const sealPromptPill = document.getElementById('seal-prompt-pill');
@@ -50,13 +48,18 @@ document.addEventListener('DOMContentLoaded', () => {
   let isEnvelopeOpened = false;
 
   /* ==========================================================================
-     2. Tap-to-Open Envelope Handler (3D Flap & Physical Card Extraction)
+     2. Tap-to-Open Envelope Handler (3D Flap Unfolding)
      ========================================================================== */
   function openEnvelope() {
     if (isEnvelopeOpened) return;
     isEnvelopeOpened = true;
 
-    // 1. Play background soundtrack synchronously on user gesture
+    // Trigger 3D perspective flap flip
+    if (envelopeFlap) {
+      envelopeFlap.classList.add('flap-open');
+    }
+
+    // Play background soundtrack
     if (weddingAudio) {
       const playPromise = weddingAudio.play();
       if (playPromise !== undefined) {
@@ -71,37 +74,19 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // 2. Immediate feedback: Seal fades with gentle scale & prompt pill disappears
-    if (sealButton) {
-      sealButton.style.transform = 'scale(0.85)';
-      sealButton.style.opacity = '0';
-      sealButton.style.transition = 'transform 0.4s ease, opacity 0.4s ease';
-    }
+    // Fade out seal prompt pill
     if (sealPromptPill) {
       sealPromptPill.style.opacity = '0';
       sealPromptPill.style.pointerEvents = 'none';
     }
 
-    // 3. Stage 1 (T = 100ms): 3D perspective flap rotates open backwards (180deg)
-    setTimeout(() => {
-      if (envelopeFlap) {
-        envelopeFlap.classList.add('flap-open');
-      }
-    }, 100);
+    // Mark envelope opened on body and overlay
+    document.body.classList.add('envelope-opened');
 
-    // 4. Stage 2 (T = 380ms): Invitation card physically slides UP out of envelope pocket
     setTimeout(() => {
-      if (envelopeCardInsert) {
-        envelopeCardInsert.classList.add('card-extracted');
+      if (envelopeOverlay) {
+        envelopeOverlay.classList.add('opened');
       }
-    }, 380);
-
-    // 5. Stage 3 (T = 1300ms): Envelope pocket base drops down and dissolves; main card revealed
-    setTimeout(() => {
-      if (envelopeCardBase) {
-        envelopeCardBase.classList.add('pocket-dissolve');
-      }
-      document.body.classList.add('envelope-opened');
       if (cardContainer) {
         cardContainer.classList.add('is-revealed', 'revealed', 'is-visible');
       }
@@ -111,25 +96,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (scrollPromptBtn) {
         scrollPromptBtn.classList.add('is-visible');
       }
-    }, 1300);
+    }, 450);
 
-    // 6. Stage 4 (T = 1850ms): Overlay fully fades out and scratch card initialized
+    // Disable envelope overlay interaction after opening transition completes
     setTimeout(() => {
       if (envelopeOverlay) {
-        envelopeOverlay.classList.add('opened');
         envelopeOverlay.style.pointerEvents = 'none';
         envelopeOverlay.setAttribute('aria-hidden', 'true');
       }
+      // Initialize scratch card once visible in viewport
       initScratchCard();
       triggerScrollObserverRefresh();
-    }, 1850);
-
-    // 7. Stage 5 (T = 2350ms): Overlay cleanly removed from flow
-    setTimeout(() => {
-      if (envelopeOverlay) {
-        envelopeOverlay.style.display = 'none';
-      }
-    }, 2350);
+    }, 1100);
   }
 
   if (sealButton) {

@@ -87,88 +87,39 @@
     <span class="scroll-arrow" aria-hidden="true">∨</span>
   </a>
 
-  <!-- Tap-To-Open Royal Envelope Overlay (3D Flap Unfolding & Physical Card Extraction) -->
+  <!-- Tap-To-Open Royal Envelope Overlay (3D Flap Unfolding) -->
   <section id="envelope-overlay" class="envelope-overlay" aria-label="Wedding Envelope Invitation">
     <div class="envelope-scene">
-      <div class="envelope-card-base" id="envelope-card-base">
+      <div class="envelope-card-base">
 
-        <!-- 1. Pocket Interior / Back Wall -->
-        <div class="envelope-pocket-back" aria-hidden="true"></div>
+        <!-- Top Announcement Text -->
+        <p class="envelope-pretitle">A SPECIAL INVITATION AWAITS</p>
+        
+        <!-- Script Couple Names on Cover (Stacked 3-Line Elegance) -->
+        <h2 class="envelope-couple-script">
+          <span class="name-line">Gaurav</span>
+          <span class="script-amp">&amp;</span>
+          <span class="name-line">Dnyaneshwari</span>
+        </h2>
 
-        <!-- 2. Sliding Invitation Card Insert (Tucked inside, physically slides UP on open) -->
-        <div class="envelope-card-insert" id="envelope-card-insert" aria-hidden="true">
-          <div class="insert-diya">🪔</div>
-          <div class="insert-shloka">॥ Shree Ganeshay Namah ॥</div>
-          <div class="insert-sub">Together With Their Families</div>
-          <h3 class="insert-title">Wedding</h3>
-          <p class="insert-ceremony">Celebrations</p>
-          <div class="insert-names">
-            <span class="insert-name-line">Gaurav</span>
-            <span class="insert-amp-text">&amp;</span>
-            <span class="insert-name-line">Dnyaneshwari</span>
-          </div>
-          <div class="insert-parents-preview">
-            <div class="insert-parent-box">
-              <span class="insert-p-name">Gaurav Jagtap</span>
-              <span class="insert-p-rel">Son of Mrs. Suvarna &amp; Mr. Kailas Jagtap</span>
-            </div>
-            <div class="insert-amp-badge">&amp;</div>
-            <div class="insert-parent-box">
-              <span class="insert-p-name">Dnyaneshwari Dhaktode</span>
-              <span class="insert-p-rel">Daughter of Mrs. Sangita &amp; Mr. Tukaram Dhaktode</span>
-            </div>
-          </div>
+        <!-- Left & Right Gold Chameli Flowers -->
+        <div class="envelope-flower-left" aria-hidden="true"></div>
+        <div class="envelope-flower-right" aria-hidden="true"></div>
 
-          <!-- Elegant Ceremony Highlights & Venue Filling the Card -->
-          <div class="insert-gold-divider" aria-hidden="true">
-            <span class="divider-line"></span>
-            <span class="divider-gem">✦</span>
-            <span class="divider-line"></span>
-          </div>
-          <div class="insert-details-preview">
-            <div class="insert-detail-item">
-              <span class="insert-detail-icon">📅</span>
-              <span class="insert-detail-text">Sunday, 21 February 2027 · 1:30 PM</span>
-            </div>
-            <div class="insert-detail-item">
-              <span class="insert-detail-icon">📍</span>
-              <span class="insert-detail-text">Shree Lawns, Amarapur</span>
-            </div>
-          </div>
-          <p class="insert-footer-blessing">✨ Cordially invite you to grace the auspicious occasion ✨</p>
-        </div>
-
-        <!-- 3. Envelope Pocket Front (Covers lower portion of card until extracted) -->
-        <div class="envelope-pocket-front">
-          <!-- Top Announcement Text -->
-          <p class="envelope-pretitle">A SPECIAL INVITATION AWAITS</p>
-          
-          <!-- Script Couple Names on Cover (Stacked 3-Line Elegance) -->
-          <h2 class="envelope-couple-script">
-            <span class="name-line">Gaurav</span>
-            <span class="script-amp">&amp;</span>
-            <span class="name-line">Dnyaneshwari</span>
-          </h2>
-
-          <!-- Left & Right Gold Chameli Flowers -->
-          <div class="envelope-flower-left" aria-hidden="true"></div>
-          <div class="envelope-flower-right" aria-hidden="true"></div>
-        </div>
-
-        <!-- 4. 3D Flipping Envelope Flap -->
+        <!-- 3D Flipping Envelope Flap -->
         <div id="envelope-flap" class="envelope-flap">
           <div class="flap-face flap-outside">
             <div class="flap-chameli-border"></div>
+            
+            <!-- Gold Wax Seal Button with Monogram "GD" -->
+            <button id="seal-button" class="seal-button" aria-label="Tap the seal to open wedding invitation">
+              <span class="seal-halo-glow" aria-hidden="true"></span>
+              <div class="wax-seal-badge">
+                <span class="seal-monogram-text">GD</span>
+              </div>
+            </button>
           </div>
           <div class="flap-face flap-inside"></div>
-
-          <!-- Gold Wax Seal Button with Monogram "GD" (Positioned at flap apex) -->
-          <button id="seal-button" class="seal-button" aria-label="Tap the seal to open wedding invitation">
-            <span class="seal-halo-glow" aria-hidden="true"></span>
-            <div class="wax-seal-badge">
-              <span class="seal-monogram-text">GD</span>
-            </div>
-          </button>
         </div>
 
         <!-- Prompt Pill Button: "👆 Tap the seal to open" -->
@@ -185,12 +136,6 @@
 
     <!-- Hero Section: Divine Shloka, Script "Wedding", & Couple Names -->
     <header id="hero-section" class="hero-section reveal-on-scroll fade-up">
-      <!-- Sacred Auspicious Diya Flame -->
-      <div class="sacred-diya-flame" aria-hidden="true">
-        <span class="diya-glow"></span>
-        <span class="diya-spark">🪔</span>
-      </div>
-
       <!-- Sacred Ganesha Shloka -->
       <p class="shloka-heading" lang="sa">॥ श्री गणेशाय नमः ॥</p>
 
