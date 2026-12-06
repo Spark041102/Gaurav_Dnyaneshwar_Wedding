@@ -419,21 +419,245 @@ body.envelope-opened .scroll-prompt-pill {
   border-radius: 16px;
   box-shadow: 0 35px 85px rgba(0, 0, 0, 0.85), 0 0 45px rgba(197, 160, 89, 0.3);
   border: 2px solid var(--color-gold);
+  overflow: visible;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s ease;
+}
+
+/* 1. Pocket Interior Back Lining (Revealed when flap opens) */
+.envelope-pocket-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 30%, #441720 0%, #20070C 100%);
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  box-shadow: inset 0 10px 40px rgba(0, 0, 0, 0.7);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.envelope-card-base.flap-open .envelope-pocket-back,
+.envelope-card-base.pocket-dissolve .envelope-pocket-back {
+  opacity: 1;
+}
+
+/* 2. Sliding Invitation Card Insert (Tucked inside, physically slides UP on open) */
+.envelope-card-insert {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  height: 94%;
+  background-color: #FDFBF7;
+  background-image: url('../assets1/chameli-paper.jpg');
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  border: 1.5px solid var(--color-gold);
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: 34px 20px 24px 20px;
+  justify-content: flex-start;
+  padding: 16px 10px 10px 10px;
   text-align: center;
-  overflow: visible;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(20px) scale(0.96);
+  transition: transform 1.25s cubic-bezier(0.2, 0.95, 0.3, 1), opacity 0.8s ease, box-shadow 1.25s ease;
+  will-change: transform, opacity, box-shadow;
+  pointer-events: none;
 }
 
-.envelope-card-base::before {
+.envelope-card-insert::before {
   content: "";
   position: absolute;
-  inset: 8px;
-  border: 1px solid rgba(197, 160, 89, 0.65);
-  border-radius: 10px;
+  inset: 5px;
+  border: 1px dashed rgba(197, 160, 89, 0.45);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.envelope-card-insert.card-extracted {
+  opacity: 1;
+  transform: translateY(-41%) scale(1.01);
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.55), 0 0 30px rgba(197, 160, 89, 0.35);
+}
+
+.insert-diya {
+  font-size: 1.15rem;
+  line-height: 1;
+  margin-bottom: 2px;
+  filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.8));
+}
+.insert-shloka {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-wine);
+  margin-bottom: 2px;
+}
+.insert-sub {
+  font-family: var(--font-subheading);
+  font-size: 0.68rem;
+  color: var(--color-gold-dark);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.insert-title {
+  font-family: var(--font-script);
+  font-size: 2.2rem;
+  color: var(--color-wine);
+  margin: 0;
+  line-height: 1;
+}
+.insert-ceremony {
+  font-family: var(--font-subheading);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+}
+.insert-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  margin-bottom: 8px;
+}
+.insert-name-line {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--color-wine);
+}
+.insert-amp-text {
+  font-family: var(--font-subheading);
+  font-size: 0.95rem;
+  color: var(--color-gold-dark);
+}
+.insert-parents-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+}
+.insert-parent-box {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  border-radius: 6px;
+  padding: 3px 6px;
+  display: flex;
+  flex-direction: column;
+}
+.insert-p-name {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--color-wine);
+}
+.insert-p-rel {
+  font-size: 0.56rem;
+  color: #654;
+}
+.insert-amp-badge {
+  font-size: 0.58rem;
+  color: var(--color-gold-dark);
+  font-weight: bold;
+}
+
+/* Elegant Fill for Card Lower Space: Divider, Date/Venue, and Blessing */
+.insert-gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 85%;
+  margin: 8px 0 6px 0;
+}
+.insert-gold-divider .divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.65), transparent);
+}
+.insert-gold-divider .divider-gem {
+  color: var(--color-gold);
+  font-size: 0.65rem;
+  line-height: 1;
+}
+
+.insert-details-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  margin-bottom: 4px;
+}
+.insert-detail-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  border-radius: 6px;
+  padding: 4px 8px;
+  box-shadow: 0 1px 4px rgba(83, 29, 40, 0.06);
+}
+.insert-detail-icon {
+  font-size: 0.72rem;
+  line-height: 1;
+}
+.insert-detail-text {
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--color-wine);
+  letter-spacing: 0.02em;
+}
+
+.insert-footer-blessing {
+  font-family: var(--font-heading);
+  font-size: 0.60rem;
+  color: var(--color-gold-dark);
+  font-style: italic;
+  margin: 4px 0 0 0;
+  letter-spacing: 0.02em;
+}
+
+/* 3. Envelope Pocket Front (Covers lower portion of sliding card) */
+.envelope-pocket-front {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background-color: #F8F3EA;
+  background-image: url('../assets1/chameli-envelope.jpg');
+  background-size: cover;
+  background-position: center bottom;
+  border-radius: 0 0 16px 16px;
+  border: 2px solid var(--color-gold);
+  border-top: none;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 38px 18px 46px 18px;
+  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2), inset 0 2px 6px rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+.envelope-pocket-front::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(197, 160, 89, 0.5);
+  border-radius: 0 0 10px 10px;
   pointer-events: none;
 }
 
@@ -444,17 +668,19 @@ body.envelope-opened .scroll-prompt-pill {
   text-transform: uppercase;
   color: var(--color-gold-dark);
   font-weight: 600;
-  margin-top: 6px;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  line-height: 1.2;
 }
 
 .envelope-couple-script {
   font-family: var(--font-script);
-  font-size: 2.2rem;
+  font-size: 2.15rem;
   color: var(--color-wine);
-  line-height: 1.05;
+  line-height: 1.15;
   margin: 4px 0 10px 0;
   font-weight: 400;
-  transform: translateY(-24px);
+  transform: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -472,31 +698,81 @@ body.envelope-opened .scroll-prompt-pill {
   margin: 2px 0;
 }
 
-/* 3D Flipping Envelope Flap */
+/* 4. 3D Flipping Envelope Flap */
 .envelope-flap {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin: 12px 0;
+  height: 50%;
+  z-index: 6;
   transform-origin: top center;
   transform-style: preserve-3d;
-  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+}
+
+.envelope-flap.flap-open {
+  transform: rotateX(178deg);
+  z-index: 1;
+}
+
+/* Pocket Dissolve & Sink down */
+.envelope-card-base.pocket-dissolve {
+  transform: translateY(60px);
+  opacity: 0;
+  transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.85s ease;
 }
 
 .flap-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
 }
 
-/* Gold Wax Seal Button with Monogram "GD" */
+.flap-outside {
+  background-color: #F8F3EA;
+  background-image: url('../assets1/chameli-envelope.jpg');
+  background-size: cover;
+  background-position: center top;
+  border-top: 2px solid var(--color-gold);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  z-index: 2;
+}
+
+.flap-chameli-border {
+  position: absolute;
+  inset: 6px;
+  border-top: 1px dashed rgba(197, 160, 89, 0.5);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%);
+  pointer-events: none;
+}
+
+.flap-inside {
+  background: radial-gradient(circle at 50% 80%, #531D28 0%, #2A080F 100%);
+  border-top: 2px solid var(--color-gold);
+  transform: rotateX(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  z-index: 1;
+}
+
+/* Gold Wax Seal Button with Monogram "GD" (Positioned directly over triangular apex) */
 #seal-button,
 .seal-button {
-  position: relative;
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  transform: translateX(-50%);
   width: 76px;
   height: 76px;
   border-radius: 50%;
@@ -510,6 +786,7 @@ body.envelope-opened .scroll-prompt-pill {
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   padding: 0;
+  z-index: 10;
 }
 
 .seal-halo-glow {
@@ -556,27 +833,34 @@ body.envelope-opened .scroll-prompt-pill {
 
 /* Prompt Pill: "👆 Tap the seal to open" */
 .envelope-prompt-pill {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 18px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.96);
+  gap: 8px;
+  padding: 9px 20px;
+  border-radius: 25px;
+  background: rgba(45, 15, 22, 0.9);
   border: 1.5px solid var(--color-gold);
   font-family: var(--font-sans);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-wine);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
   font-weight: 600;
-  box-shadow: 0 4px 14px rgba(83, 29, 40, 0.18);
-  margin-top: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  z-index: 8;
+  cursor: pointer;
+  pointer-events: auto;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
   animation: promptGlowPulse 2.8s ease-in-out infinite;
 }
 
 @keyframes promptGlowPulse {
-  0%, 100% { transform: scale(1); box-shadow: 0 4px 14px rgba(83, 29, 40, 0.18); }
-  50% { transform: scale(1.03); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4); }
+  0%, 100% { transform: translateX(-50%) scale(1); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
+  50% { transform: translateX(-50%) scale(1.03); box-shadow: 0 8px 24px rgba(212, 175, 55, 0.45); }
 }
 
 /* --------------------------------------------------------------------------
@@ -1454,6 +1738,38 @@ body.envelope-opened .scroll-prompt-pill {
   text-transform: uppercase;
   color: var(--color-text-muted);
   opacity: 0.75;
+}
+
+/* Sacred Auspicious Diya Flame */
+.sacred-diya-flame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 4px;
+}
+.diya-glow {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.5) 0%, rgba(255, 165, 0, 0.15) 60%, transparent 80%);
+  border-radius: 50%;
+  animation: diyaBreathing 2.4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.diya-spark {
+  font-size: 1.45rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.7));
+  animation: diyaFlicker 3s ease-in-out infinite alternate;
+}
+@keyframes diyaBreathing {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  100% { transform: scale(1.3); opacity: 0.95; }
+}
+@keyframes diyaFlicker {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.7)); }
+  50% { transform: scale(1.06) rotate(1deg); filter: drop-shadow(0 0 10px rgba(255, 180, 0, 0.9)); }
 }
 
 /* 10/10 Interactive Blessings Card */

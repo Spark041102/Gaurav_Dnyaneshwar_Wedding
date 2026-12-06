@@ -89,7 +89,7 @@ const weddingData = {
       dayDate: 'FRIDAY, 19TH FEBRUARY 2027',
       date: 'Friday, 19 Feb 2027',
       time: '04:00 P.M. ONWARDS',
-      venue: 'स्वर्णांगण',
+      venue: 'स्वर्णांगण (Swarnangan)',
       address: 'Adinath vasahat, Rahuri-Factory, Tal- Rahuri, Dist- Ahilyanagar, 413706',
       location: 'Adinath vasahat, Rahuri-Factory, Tal- Rahuri, Dist- Ahilyanagar, 413706',
       dressCode: 'Festive pastels',
