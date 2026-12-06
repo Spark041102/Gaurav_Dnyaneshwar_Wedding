@@ -155,18 +155,30 @@ body.envelope-opened .fixed-scene-frame {
   opacity: 1;
 }
 
-/* Top-Left Hanging Brass Candle Lantern with Jasmine Flowers */
+/* Top Hanging Brass Candle Lanterns with Jasmine Flowers */
 .frame-decor.lantern-decor {
   position: absolute;
   top: 0;
-  left: 0;
-  width: 135px;
-  height: 145px;
+  width: 130px;
+  height: 140px;
   pointer-events: none;
   overflow: hidden;
-  mask-image: radial-gradient(circle at 18% 18%, black 45%, transparent 80%);
-  -webkit-mask-image: radial-gradient(circle at 18% 18%, black 45%, transparent 80%);
-  opacity: 0.85;
+  opacity: 0.9;
+  filter: drop-shadow(0 4px 10px rgba(83, 29, 40, 0.22));
+}
+
+.frame-decor.lantern-decor-left {
+  left: 0;
+  mask-image: radial-gradient(circle at 18% 18%, black 50%, transparent 85%);
+  -webkit-mask-image: radial-gradient(circle at 18% 18%, black 50%, transparent 85%);
+}
+
+.frame-decor.lantern-decor-right {
+  right: 0;
+  left: auto;
+  transform: scaleX(-1);
+  mask-image: radial-gradient(circle at 18% 18%, black 50%, transparent 85%);
+  -webkit-mask-image: radial-gradient(circle at 18% 18%, black 50%, transparent 85%);
 }
 
 .lantern-img {
@@ -174,7 +186,6 @@ body.envelope-opened .fixed-scene-frame {
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: drop-shadow(0 4px 10px rgba(83, 29, 40, 0.2));
 }
 
 /* Bottom Palace Balcony Mountain View */

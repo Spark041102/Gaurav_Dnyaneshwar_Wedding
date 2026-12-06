@@ -89,9 +89,9 @@ const weddingData = {
       dayDate: 'FRIDAY, 19TH FEBRUARY 2027',
       date: 'Friday, 19 Feb 2027',
       time: '04:00 P.M. ONWARDS',
-      venue: 'स्वर्णागुण (Swarnagun)',
-      address: 'Rahuri Factory, Deolali Pravara, Maharashtra 413706',
-      location: 'Rahuri Factory, Deolali Pravara, Maharashtra 413706',
+      venue: 'स्वर्णांगण',
+      address: 'Adinath vasahat, Rahuri-Factory, Tal- Rahuri, Dist- Ahilyanagar, 413706',
+      location: 'Adinath vasahat, Rahuri-Factory, Tal- Rahuri, Dist- Ahilyanagar, 413706',
       dressCode: 'Festive pastels',
       mapUrl: 'https://maps.app.goo.gl/D3cwtWPB4Sae6sk76',
       startISO: '2027-02-19T16:00:00+05:30',
@@ -149,12 +149,12 @@ const weddingData = {
   contact: [
     {
       name: 'Mr. Kailas Jagtap',
-      phone: '+91 99999 99999',
+      phone: '+91 94047 83853',
       role: "Groom's Family"
     },
     {
       name: 'Mr. Sanket Jagtap',
-      phone: '+91 88888 88888',
+      phone: '+91 96657 56603',
       role: "Groom's Family"
     }
   ],
